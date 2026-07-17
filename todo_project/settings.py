@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 load_dotenv()
 
 # Quick-start development settings - unsuitable for production
@@ -25,7 +26,7 @@ load_dotenv()
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG')
+DEBUG = os.getenv('DEBUG',"False")=="True"
 
 ALLOWED_HOSTS = ['*']
 
@@ -121,7 +122,12 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-
+MEDIA_URL = 'media/'
+MEDIA_ROOT = 'media/'
+CSRF_TRUSTED_ORIGINS = [
+    "https://tasked-todo-app.onrender.com",
+]
+CORS_ALLOW_ALL_ORIGINS = True
 STORAGES = {
     # ...
     "staticfiles": {
@@ -129,5 +135,4 @@ STORAGES = {
     },
 }
 
-MEDIA_URL = 'media/'
-MEDIA_ROOT = 'media/'
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
